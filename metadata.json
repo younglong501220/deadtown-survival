@@ -1,0 +1,6 @@
+{
+  "name": "Project Zomboid 2.5D Web Survival",
+  "description": "Hardcore 2.5D isometric zombie survival game engine featuring authentic PZ vitals, raycast FOV fog of war, noise propagation physics, procedural audio, body-part medical system, crafting, and horde AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

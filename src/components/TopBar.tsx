@@ -45,7 +45,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   const accuracyRes = VitalsSystem.calculateMeleeAccuracy(player);
 
   return (
-    <header className="absolute top-2 left-2 right-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-zinc-950/85 border border-zinc-800/80 rounded-lg shadow-xl backdrop-blur-md z-30 pointer-events-auto">
+    <header className="dt-top absolute top-2 left-2 right-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-zinc-950/85 border border-zinc-800/80 rounded-lg shadow-xl backdrop-blur-md z-30 pointer-events-auto">
       {/* Left: Time & Survival Clock & Metabolism/Panic Quick Stats */}
       <div className="flex items-center gap-2.5 text-xs">
         <div className="flex items-center gap-1.5 font-mono text-amber-400 font-bold bg-zinc-900/90 px-2.5 py-1 rounded border border-zinc-800">

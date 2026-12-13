@@ -9,7 +9,7 @@ export const ControlsGuide: React.FC = () => {
       {/* Floating help button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white rounded-lg text-xs font-mono shadow-lg backdrop-blur-md z-30 transition cursor-pointer"
+        className="dt-guide absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white rounded-lg text-xs font-mono shadow-lg backdrop-blur-md z-30 transition cursor-pointer"
       >
         <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
         <span>操作指南 [F1]</span>

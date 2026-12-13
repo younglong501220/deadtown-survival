@@ -1,3 +1,4 @@
+import { mountVirtualPad } from '../virtualPad';
 import React, { useEffect, useRef, useState } from 'react';
 import { createItem } from '../data/items';
 import { AudioEngine } from '../engine/audioSynthesizer';
@@ -101,6 +102,21 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       if (e.key === ' ') {
         // Spacebar push / stomp
         handleMeleePush();
+      }
+      if (e.key === 'TouchAttack' && !player.isDead) {
+        // 手機攻擊鍵：自動轉向最近的殭屍再攻擊
+        const w = player.equippedPrimary;
+        const reach = w?.isRanged ? w.range || 7 : (w?.range || 1.1) + 1;
+        let best: { x: number; y: number } | null = null;
+        let bestD = reach;
+        for (const z of zombieManager.zombies) {
+          if (z.state === ZombieState.DEAD) continue;
+          const d = Math.hypot(z.x - player.x, z.y - player.y);
+          if (d <= bestD) { bestD = d; best = z; }
+        }
+        if (best) player.angle = Math.atan2(best.y - player.y, best.x - player.x);
+        AudioEngine.init();
+        handlePerformAttack();
       }
     };
 
@@ -698,6 +714,24 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     animId = requestAnimationFrame(gameLoop);
     return () => cancelAnimationFrame(animId);
   }, [player, world, zombieManager, showFovDebug, showSoundRings, timeOfDayHours]);
+
+  // 手機虛擬搖桿：左邊移動，右邊攻擊（自動轉向最近的殭屍）、推開、互動、裝填、奔跑（按住）、潛行
+  useEffect(
+    () =>
+      mountVirtualPad({
+        buttons: [
+          { label: '互動', key: 'e', code: 'KeyE', color: 'rgba(37,99,235,.6)' },
+          { label: '推開', key: ' ', code: 'Space' },
+          { label: '攻擊', sub: '自動瞄準', key: 'TouchAttack', code: 'TouchAttack', primary: true, color: 'rgba(185,28,28,.65)' },
+          { label: '潛行', key: 'c', code: 'KeyC' },
+          { label: '裝填', key: 'r', code: 'KeyR' },
+          { label: '奔跑', sub: '按住', key: 'Shift', code: 'ShiftLeft' },
+        ],
+        // 背包、合成、傷勢等視窗打開時先收起搖桿
+        visibleWhen: () => !document.querySelector('.fixed.inset-0.z-50'),
+      }),
+    [],
+  );
 
   return (
     <div ref={containerRef} className="relative w-full h-full overflow-hidden bg-black select-none cursor-crosshair">

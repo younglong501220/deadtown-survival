@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+/* 手機（觸控、小螢幕）：介面縮小並讓出左下角給虛擬搖桿、右下角給動作按鈕 */
+@media (pointer: coarse) and (max-height: 600px), (pointer: coarse) and (max-width: 600px) {
+  .dt-top { zoom: 0.72; }
+  .dt-log { zoom: 0.85; right: auto; left: 50%; transform: translateX(-50%); width: 300px; }
+  .dt-guide { zoom: 0.8; bottom: auto; top: 76px; }
+}
+@media (pointer: coarse) and (max-width: 600px) {
+  .dt-log { bottom: 170px; width: 260px; }
+  .dt-guide { top: 120px; }
+}

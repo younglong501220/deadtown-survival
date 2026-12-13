@@ -13,7 +13,7 @@ export const EventLog: React.FC<EventLogProps> = ({ logs }) => {
   }, [logs]);
 
   return (
-    <div className="absolute bottom-3 right-3 w-80 max-h-36 bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-2.5 overflow-hidden flex flex-col shadow-xl backdrop-blur-md z-30 pointer-events-none select-none">
+    <div className="dt-log absolute bottom-3 right-3 w-80 max-h-36 bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-2.5 overflow-hidden flex flex-col shadow-xl backdrop-blur-md z-30 pointer-events-none select-none">
       <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 font-mono border-b border-zinc-900 pb-1 mb-1">
         <Terminal className="w-3 h-3 text-amber-500" />
         <span>生存動態日誌 (SURVIVAL LOG)</span>

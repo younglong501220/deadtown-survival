@@ -1,5 +1,5 @@
 /**
- * Procedural Web Audio API sound synthesizer for Project Zomboid survival atmosphere
+ * Procedural Web Audio API sound synthesizer for Deadtown survival atmosphere
  * Zero external audio files required, ultra-low latency, and spatial positional effects.
  */
 class ProceduralAudioEngine {

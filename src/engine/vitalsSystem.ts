@@ -472,7 +472,7 @@ export class VitalsSystem {
       healthLoss += ((v.thirst - 80) / 20) * 3.0 * dt;
     }
 
-    // 5. Zombie Knox Virus Infection
+    // 5. Zombie Ashen Virus Infection
     if (v.zombieInfection.isInfected) {
       v.zombieInfection.incubationTimer += dt;
       // High fever & sickness
@@ -638,7 +638,7 @@ export class VitalsSystem {
   }
 
   /**
-   * Compute Project Zomboid signature moodles
+   * Compute signature status icons
    */
   public static getMoodles(player: PlayerCharacter): MoodleInfo[] {
     const moodles: MoodleInfo[] = [];
@@ -670,7 +670,7 @@ export class VitalsSystem {
         id: 'zombified',
         title: '屍變感染 (Zombified)',
         level: stage,
-        levelDescription: stage === 4 ? '末期高燒，你的意識正在消逝...' : '受到諾克斯病毒感染，高燒不退',
+        levelDescription: stage === 4 ? '末期高燒，你的意識正在消逝...' : '受到灰燼病毒感染，高燒不退',
         color: 'bg-emerald-700 text-white',
         iconName: '☣️',
       });

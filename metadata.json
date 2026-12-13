@@ -1,6 +1,5 @@
 {
-  "name": "Project Zomboid 2.5D Web Survival",
-  "description": "Hardcore 2.5D isometric zombie survival game engine featuring authentic PZ vitals, raycast FOV fog of war, noise propagation physics, procedural audio, body-part medical system, crafting, and horde AI.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "末日小鎮 Deadtown 2.5D 生存",
+  "description": "原創 2.5D 喪屍末日生存：搜刮物資、飢餓口渴與體溫管理、傷口感染、狀態圖示與夜間危機。",
+  "requestFramePermissions": []
 }

@@ -86,7 +86,7 @@ export default function App() {
   // Logs
   const [logs, setLogs] = useState<string[]>([
     '醒來了... 這是末日爆發的第 1 天。',
-    '你在諾克斯郡郊區的一座民宅中。外頭遊蕩著嗜血的喪屍。',
+    '你在灰燼郡郊區的一座民宅中。外頭遊蕩著嗜血的喪屍。',
     '提示: 滑鼠右鍵瞄準，左鍵揮棒攻擊。按 H 檢查身體傷口與包紮。',
   ]);
 
@@ -192,7 +192,7 @@ export default function App() {
         onSpawnHorde={handleSpawnHorde}
       />
 
-      {/* Signature Project Zomboid Moodles */}
+      {/* Status icons */}
       <Moodles moodles={moodles} />
 
       {/* Event Logs in bottom right */}

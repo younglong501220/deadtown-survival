@@ -14,7 +14,7 @@ export const DeathScreen: React.FC<DeathScreenProps> = ({ player, onRestart }) =
   // Determine cause of death
   let cause = '失血過多休克死亡 (Hemorrhagic Shock)';
   if (player.vitals.zombieInfection.isInfected) {
-    cause = '感染諾克斯病毒屍變為喪屍 (Knox Virus Zombification)';
+    cause = '感染灰燼病毒屍變為喪屍 (Ashen Virus Zombification)';
   } else if (player.vitals.hunger >= 95) {
     cause = '極度飢餓衰竭死亡 (Starvation)';
   } else if (player.vitals.thirst >= 95) {

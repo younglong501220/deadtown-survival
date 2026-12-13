@@ -73,7 +73,7 @@ export const ControlsGuide: React.FC = () => {
             </div>
 
             <div className="mt-4 p-3 bg-red-950/30 rounded border border-red-900/40 text-[11px] text-red-300 leading-relaxed">
-              ⚠️ <strong>PZ 硬核提示：</strong> 槍械雖然強大，但槍聲會穿透整座街區吸引大量喪屍！若遭受喪屍啃咬（BITE），諾克斯病毒感染率高達 96%！隨時注意更換髒污繃帶以防細菌感染。
+              ⚠️ <strong>PZ 硬核提示：</strong> 槍械雖然強大，但槍聲會穿透整座街區吸引大量喪屍！若遭受喪屍啃咬（BITE），灰燼病毒感染率高達 96%！隨時注意更換髒污繃帶以防細菌感染。
             </div>
           </div>
         </div>

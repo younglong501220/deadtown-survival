@@ -148,7 +148,7 @@ export const HealthPanel: React.FC<HealthPanelProps> = ({
             {/* Infection Status */}
             <div className="flex items-center justify-between text-xs p-2 bg-zinc-900 rounded border border-zinc-800">
               <span className="flex items-center gap-1.5 text-zinc-400">
-                <Flame className="w-4 h-4 text-rose-500" /> 諾克斯病毒感染
+                <Flame className="w-4 h-4 text-rose-500" /> 灰燼病毒感染
               </span>
               <span className={`font-mono font-bold ${v.zombieInfection.isInfected ? 'text-red-500' : 'text-emerald-400'}`}>
                 {v.zombieInfection.isInfected ? '已感染 (高燒潛伏中)' : '陰性 (未感染)'}

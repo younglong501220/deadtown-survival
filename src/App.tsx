@@ -12,6 +12,7 @@ import { createItem } from './data/items';
 import { AudioEngine } from './engine/audioSynthesizer';
 import { INITIAL_BODY_PARTS, VitalsSystem } from './engine/vitalsSystem';
 import { WorldMap } from './engine/world';
+import { readSave, writeSave, clearSave, startAutoSave, showSaveToast } from './saveGame';
 import { ZombieManager } from './engine/zombieAI';
 import { LootContainer, PlayerCharacter } from './types/game';
 
@@ -62,12 +63,32 @@ function createInitialPlayer(): PlayerCharacter {
   };
 }
 
+// 本機存檔：角色（位置、背包、傷勢、技能）、地圖（門窗、路障、容器物資）、喪屍、時間與紀錄
+const SAVE_KEY = 'deadtown-survival-save-v1';
+interface DeadtownSave {
+  v: 1;
+  player: PlayerCharacter;
+  tiles: WorldMap['tiles'];
+  zombies: ZombieManager['zombies'];
+  timeOfDayHours: number;
+  logs: string[];
+}
+const loadedSave = (() => {
+  const s = readSave<DeadtownSave>(SAVE_KEY);
+  return s && s.v === 1 && s.player && !s.player.isDead && Array.isArray(s.tiles) ? s : null;
+})();
+
 export default function App() {
-  const [player, setPlayer] = useState<PlayerCharacter>(createInitialPlayer);
-  const world = useMemo(() => new WorldMap(), []);
+  const [player, setPlayer] = useState<PlayerCharacter>(() => loadedSave?.player ?? createInitialPlayer());
+  const world = useMemo(() => {
+    const w = new WorldMap();
+    if (loadedSave) w.tiles = loadedSave.tiles;
+    return w;
+  }, []);
   const zombieManager = useMemo(() => {
     const zm = new ZombieManager();
-    zm.populateInitialHorde(world, 32);
+    if (loadedSave) zm.zombies = loadedSave.zombies;
+    else zm.populateInitialHorde(world, 32);
     return zm;
   }, [world]);
 
@@ -81,14 +102,30 @@ export default function App() {
   const [showFovDebug, setShowFovDebug] = useState(false);
   const [showSoundRings, setShowSoundRings] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
-  const [timeOfDayHours, setTimeOfDayHours] = useState(10.5); // Starts at 10:30 AM
+  const [timeOfDayHours, setTimeOfDayHours] = useState(loadedSave?.timeOfDayHours ?? 10.5); // Starts at 10:30 AM
 
   // Logs
-  const [logs, setLogs] = useState<string[]>([
+  const [logs, setLogs] = useState<string[]>(loadedSave ? [...loadedSave.logs.slice(-17), '💾 已讀取上次的進度。'] : [
     '醒來了... 這是末日爆發的第 1 天。',
     '你在灰燼郡郊區的一座民宅中。外頭遊蕩著嗜血的喪屍。',
     '提示: 滑鼠右鍵瞄準，左鍵揮棒攻擊。按 H 檢查身體傷口與包紮。',
   ]);
+
+  // 自動存檔：每 5 秒、切到背景或關閉分頁時；角色死亡後清除存檔
+  const latestRef = React.useRef({ player, timeOfDayHours, logs });
+  latestRef.current = { player, timeOfDayHours, logs };
+  useEffect(() => {
+    if (loadedSave) showSaveToast('已讀取上次的進度');
+    return startAutoSave(() => {
+      const cur = latestRef.current;
+      if (cur.player.isDead) { clearSave(SAVE_KEY); return; }
+      const data: DeadtownSave = {
+        v: 1, player: cur.player, tiles: world.tiles, zombies: zombieManager.zombies,
+        timeOfDayHours: cur.timeOfDayHours, logs: cur.logs,
+      };
+      writeSave(SAVE_KEY, data);
+    });
+  }, [world, zombieManager]);
 
   const addLog = (msg: string) => {
     setLogs((prev) => [...prev.slice(-18), msg]);
@@ -148,6 +185,7 @@ export default function App() {
 
   // Restart after death
   const handleRestart = () => {
+    clearSave(SAVE_KEY);
     const newWorld = new WorldMap();
     zombieManager.populateInitialHorde(newWorld, 32);
     setPlayer(createInitialPlayer());
